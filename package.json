@@ -8,5 +8,11 @@
   "keywords": [],
   "author": "Nazar Ignacio",
   "license": "MIT",
-  "description": "Backend de paleta de colores"
+  "description": "Backend de paleta de colores",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "mongoose": "^8.19.1",
+    "morgan": "^1.10.1"
+  }
 }
