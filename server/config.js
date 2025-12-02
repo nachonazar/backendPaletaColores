@@ -4,6 +4,7 @@ import morgan from "morgan";
 import mongoose from "mongoose";
 import { dirname } from "path";
 import { fileURLToPath } from "url";
+import "../db/config.js"
 
 export default class Server {
   constructor() {
