@@ -5,7 +5,7 @@ export const test = (req, res) => {
   res.send("Primera prueba desde el backend");
 };
 
-export const leerPaletas = async (req, res) => {
+export const leerColores = async (req, res) => {
   try {
     //1- Buscar todos los productos en la base de datos
     const listaColores = await Color.find();
@@ -18,7 +18,7 @@ export const leerPaletas = async (req, res) => {
 };
 
 //agregar funcion para crear Paleta
-export const crearPaleta = async (req, res) => {
+export const crearColor = async (req, res) => {
   try {
     //1- recibir el objeto que tengo que agregar a la BD
     //2- validar los datos del objeto
@@ -33,7 +33,7 @@ export const crearPaleta = async (req, res) => {
   }
 };
 
-export const leerPaletasPorId = async (req, res) => {
+export const leerColoresPorId = async (req, res) => {
   try {
     //1- obtener el parametro del request
     console.log(req.params)
@@ -49,6 +49,21 @@ export const leerPaletasPorId = async (req, res) => {
   } catch (error) {
     console.error(error);
     res.status(500).json({ mensaje: "Error al obtener el color" });
+  }
+};
+
+export const BorrarColorPorId = async (req, res) => {
+  try {
+    //1- buscar el producto por id y luego borrar
+    const colorEliminado = await Color.findByIdAndDelete(req.params.id)
+    if(!colorEliminado){
+      return res.status(404).json({ mensaje : "Color no encontrado"})
+    }
+    //2- responder al front
+     res.status(200).json({ mensaje: "Color eliminado exitosamente" });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ mensaje: "Error al eliminar el color" });
   }
 };
 

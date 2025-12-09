@@ -1,14 +1,15 @@
 import {
-  crearPaleta,
-  leerPaletas,
-  leerPaletasPorId,
+    BorrarColorPorId,
+  crearColor,
+  leerColores,
+  leerColoresPorId,
   test,
 } from "../controllers/colores.controllers.js";
 import { Router } from "express";
 
 const router = Router();
-//get, post, put, delete
+//get, post, put, delete solicitud, request
 router.route("/test").get(test);
-router.route("/").get(leerPaletas).post(crearPaleta);
-router.route("/:id").get(leerPaletasPorId);
+router.route("/").get(leerColores).post(crearColor);
+router.route("/:id").get(leerColoresPorId).delete(BorrarColorPorId);
 export default router;
