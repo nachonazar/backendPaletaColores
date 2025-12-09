@@ -5,7 +5,17 @@ export const test = (req, res) => {
   res.send("Primera prueba desde el backend");
 };
 
-export const leerPaletas = (req, res) => {};
+export const leerPaletas = async (req, res) => {
+  try {
+    //1- Buscar todos los productos en la base de datos
+    const listaColores = await Color.find();
+    //2- enviar la respuesta al front
+    res.status(200).json(listaColores);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ mensaje: "Error al leer los colores" });
+  }
+};
 
 //agregar funcion para crear Paleta
 export const crearPaleta = async (req, res) => {
@@ -16,10 +26,10 @@ export const crearPaleta = async (req, res) => {
     const nuevoColor = new Color(req.body);
     await nuevoColor.save();
     //4- enviar respuesta
-    res.status(201).json({mensaje : "El color fue creado exitosamente"});
+    res.status(201).json({ mensaje: "El color fue creado exitosamente" });
   } catch (error) {
-    console.error(error)
-    res.status(500).json({mensaje: "Error al crear el color"})
+    console.error(error);
+    res.status(500).json({ mensaje: "Error al crear el color" });
   }
 };
 
