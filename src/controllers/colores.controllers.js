@@ -17,7 +17,7 @@ export const leerColores = async (req, res) => {
   }
 };
 
-//agregar funcion para crear Paleta
+//agregar funcion para crear Color
 export const crearColor = async (req, res) => {
   try {
     //1- recibir el objeto que tengo que agregar a la BD
@@ -67,4 +67,19 @@ export const BorrarColorPorId = async (req, res) => {
   }
 };
 
-//agregar funcion para editar Paleta
+//agregar funcion para editar Color
+
+export const editarColorPorId = async (req, res) => {
+  try {
+    //1- buscar el producto por id y luego borrar
+    const colorModificado = await Color.findByIdAndUpdate(req.params.id, req.body)
+    if(!colorModificado){
+      return res.status(404).json({ mensaje : "Color no encontrado"})
+    }
+    //2- responder al front
+     res.status(200).json({ mensaje: "Color actualizado exitosamente" });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ mensaje: "Error al editar el color" });
+  }
+};
