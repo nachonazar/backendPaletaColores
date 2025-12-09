@@ -33,4 +33,23 @@ export const crearPaleta = async (req, res) => {
   }
 };
 
+export const leerPaletasPorId = async (req, res) => {
+  try {
+    //1- obtener el parametro del request
+    console.log(req.params)
+    console.log(req.params.id)
+    //2- pedir a mongoose que encuentre el color con tal id
+    const colorBuscado = await Color.findById(req.params.id)
+    if(!colorBuscado){
+      return res.status(404).json({ mensaje : "Color no encontrado"})
+    }
+    console.log(colorBuscado)
+    //3- contestar al front
+    res.status(200).json(colorBuscado)
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ mensaje: "Error al obtener el color" });
+  }
+};
+
 //agregar funcion para editar Paleta
