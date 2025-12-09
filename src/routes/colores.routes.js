@@ -1,10 +1,9 @@
+import { crearPaleta, leerPaletas, test } from "../controllers/colores.controllers.js";
 import { Router } from "express";
 
 const router = Router();
-
-router.use("/test", (req, res) => {
-  res.status(200);
-  res.send("Primera prueba desde el backend");
-});
+//get, post, put, delete
+router.route("/test").get(test);
+router.route("/").get(leerPaletas).post(crearPaleta);
 
 export default router;
